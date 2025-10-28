@@ -1,0 +1,71 @@
+# load an image
+load resources/images/skylineOriginal.png sky
+
+# histogram
+histogram sky skyHistogram
+save resources/images/skylineOriginalHistogram.png skyHistogram
+
+# ---------------------------------------------
+
+# compress and save
+compress 50 sky skyCompressed50
+save resources/images/skylineOriginalCompressed50.png skyCompressed50
+
+# histogram
+histogram skyCompressed50 skyCompressed50Histogram
+save resources/images/skylineOriginalCompressed50Histogram.png skyCompressed50Histogram
+
+# compress and save
+compress 99 sky skyCompressed99
+save resources/images/skylineOriginalCompressed99.png skyCompressed99
+
+# histogram
+histogram skyCompressed99 skyCompressed99Histogram
+save resources/images/skylineOriginalCompressed99Histogram.png skyCompressed99Histogram
+
+# ---------------------------------------------
+
+# color-correct and save
+color-correct sky skyColorCorrect
+save resources/images/skylineOriginalColorCorrect.png skyColorCorrect
+
+# histogram
+histogram skyColorCorrect skyColorCorrectHistogram
+save resources/images/skylineOriginalColorCorrectHistogram.png skyColorCorrectHistogram
+
+# ---------------------------------------------
+
+# level-adjust and save
+levels-adjust 0 130 255 sky skyLevelAdjust
+save resources/images/skylineOriginalLevelAdjust.png skyLevelAdjust
+
+# histogram
+histogram skyLevelAdjust skyLevelAdjustHistogram
+save resources/images/skylineOriginalLevelAdjustHistogram.png skyLevelAdjustHistogram
+
+# level-adjust and save
+levels-adjust 0 128 255 sky skyLevelAdjust2
+save resources/images/skylineOriginalLevelAdjust2.png skyLevelAdjust2
+
+# histogram
+histogram skyLevelAdjust2 skyLevelAdjust2Histogram
+save resources/images/skylineOriginalLevelAdjust2Histogram.png skyLevelAdjust2Histogram
+
+# ---------------------------------------------
+
+# split view of sepia and save
+sepia sky skySepiaSplit split 50
+save resources/images/skylineOriginalSepiaSplit.png skySepiaSplit
+
+# histogram
+histogram skySepiaSplit skySepiaSplitHistogram
+
+# split view of blur and save
+blur sky skyBlurSplit split 50
+save resources/images/skylineOriginalBlurSplit.png skyBlurSplit
+
+# histogram
+histogram skyBlurSplit skyBlurSplitHistogram
+save resources/images/skylineOriginalBlurSplitHistogram.png skyBlurSplitHistogram
+
+# ---------------------------------------------

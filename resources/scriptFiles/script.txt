@@ -1,0 +1,144 @@
+# load an image
+load resources/images/skylineOriginal.png sky
+
+# save an image
+save resources/images/skylineOriginalSave.png sky
+
+# ---------------------------------------------
+
+# apply red-component and save
+red-component sky skyRedComponent
+save resources/images/skylineOriginalRedComponent.png skyRedComponent
+
+# apply green-component and save
+green-component sky skyGreenComponent
+save resources/images/skylineOriginalGreenComponent.png skyGreenComponent
+
+# apply blue-component and save
+blue-component sky skyBlueComponent
+save resources/images/skylineOriginalBlueComponent.png skyBlueComponent
+
+# apply value and save
+value-component sky skyValueComponent
+save resources/images/skylineOriginalValueComponent.png skyValueComponent
+
+# apply luma and save
+luma-component sky skyLumaComponent
+save resources/images/skylineOriginalLumaComponent.png skyLumaComponent
+
+# apply intensity and save
+intensity-component sky skyIntensityComponent
+save resources/images/skylineOriginalIntensityComponent.png skyIntensityComponent
+
+# ---------------------------------------------
+
+# horizontal flip and save
+horizontal-flip sky skyHorizontalFlip
+save resources/images/skylineOriginalHorizontalFlip.png skyHorizontalFlip
+
+# vertical flip and save
+vertical-flip sky skyVerticalFlip
+save resources/images/skylineOriginalVerticalFlip.png skyVerticalFlip
+
+# ---------------------------------------------
+
+# brightness and save
+brighten 50 sky skyBrighten
+save resources/images/skylineOriginalBrighten.png skyBrighten
+
+# darken and save
+brighten -50 sky skyDarken
+save resources/images/skylineOriginalDarken.png skyDarken
+
+# ---------------------------------------------
+
+# rgb-split and save
+rgb-split sky skyRGBSplitRed skyRGBSplitGreen skyRGBSplitBlue
+save resources/images/skylineOriginalRGBSplitRed.png skyRGBSplitRed
+save resources/images/skylineOriginalRGBSplitGreen.png skyRGBSplitGreen
+save resources/images/skylineOriginalRGBSplitBlue.png skyRGBSplitBlue
+
+# ---------------------------------------------
+
+# rgb-merge and save
+rgb-combine skyRGBMerge skyRGBSplitRed skyRGBSplitGreen skyRGBSplitBlue
+save resources/images/skylineOriginalRGBMerge.png skyRGBMerge
+
+# ---------------------------------------------
+
+# blur and save
+blur sky skyBlur
+save resources/images/skylineOriginalBlur.png skyBlur
+
+# sharpen and save
+sharpen sky skySharpen
+save resources/images/skylineOriginalSharpen.png skySharpen
+
+# ---------------------------------------------
+
+# sepia and save
+sepia sky skySepia
+save resources/images/skylineOriginalSepia.png skySepia
+
+# ---------------------------------------------
+
+# compress and save
+compress 50 sky skyCompress
+save resources/images/skylineOriginalCompress.png skyCompress
+
+# ---------------------------------------------
+
+# generate histogram and save
+histogram sky skyHistogram
+save resources/images/skylineOriginalHistogram.png skyHistogram
+
+# ---------------------------------------------
+
+# color correct and save
+color-correct sky skyColorCorrect
+save resources/images/skylineOriginalColorCorrect.png skyColorCorrect
+
+# generate color-correct histogram and save
+histogram skyColorCorrect skyColorCorrectHistogram
+save resources/images/skylineOriginalColorCorrectHistogram.png skyColorCorrectHistogram
+
+# ---------------------------------------------
+
+# level-adjust and save
+levels-adjust 0 128 255 sky skyLevelAdjust
+save resources/images/skylineOriginalLevelAdjust.png skyLevelAdjust
+
+# generate level-adjust histogram and save
+histogram skyLevelAdjust skyLevelAdjustHistogram
+save resources/images/skylineOriginalLevelAdjustHistogram.png skyLevelAdjustHistogram
+
+# ---------------------------------------------
+
+# split view of sepia and save
+sepia sky skySepiaSplit split 50
+save resources/images/skylineOriginalSepiaSplit.png skySepiaSplit
+
+# split view of blur and save
+blur sky skyBlurSplit split 50
+save resources/images/skylineOriginalBlurSplit.png skyBlurSplit
+
+# split view of sharpen and save
+sharpen sky skySharpenSplit split 50
+save resources/images/skylineOriginalSharpenSplit.png skySharpenSplit
+
+# split view of greyscale and save
+greyscale sky skyGreyscaleSplit split 50
+save resources/images/skylineOriginalGreyscaleSplit.png skyGreyscaleSplit
+
+# split view of color-correct and save
+color-correct sky skyColorCorrectSplit split 50
+save resources/images/skylineOriginalColorCorrectSplit.png skyColorCorrectSplit
+
+# split view of levels-adjust and save
+levels-adjust 0 128 255 sky skyLevelAdjustSplit split 50
+save resources/images/skylineOriginalLevelAdjustSplit.png skyLevelAdjustSplit
+
+# ---------------------------------------------
+
+# exit
+#exit

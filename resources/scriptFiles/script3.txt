@@ -1,0 +1,86 @@
+# load an image
+load resources/images/skylineOriginal.png sky
+
+# downscale and save
+downscale sky skyDownscaled 100 100
+save resources/images/skylineOriginalDownscaled.png skyDownscaled
+
+# create a mask image and save
+mask-image sky 450 450 skyMask
+save resources/images/skylineOriginalMask.png skyMask
+
+# run blur command and save
+blur sky skyBlurred
+save resources/images/skylineOriginalBlurred.png skyBlurred
+
+blur sky skyMask skyBlurredWithMask
+save resources/images/skylineOriginalBlurredWithMask.png skyBlurredWithMask
+
+# run sharpen command and save
+sharpen sky skySharpened
+save resources/images/skylineOriginalSharpened.png skySharpened
+
+sharpen sky skyMask skySharpenedWithMask
+save resources/images/skylineOriginalSharpenedWithMask.png skySharpenedWithMask
+
+# run sepia command and save
+sepia sky skySepia
+save resources/images/skylineOriginalSepia.png skySepia
+
+sepia sky skyMask skySepiaWithMask
+save resources/images/skylineOriginalSepiaWithMask.png skySepiaWithMask
+
+# run greyscale command and save
+greyscale sky skyGreyscale
+save resources/images/skylineOriginalGreyscale.png skyGreyscale
+
+greyscale sky skyMask skyGreyscaleWithMask
+save resources/images/skylineOriginalGreyscaleWithMask.png skyGreyscaleWithMask
+
+# run red-component command and save
+red-component sky skyRedComponent
+save resources/images/skylineOriginalRedComponent.png skyRedComponent
+
+red-component sky skyMask skyRedComponentWithMask
+save resources/images/skylineOriginalRedComponentWithMask.png skyRedComponentWithMask
+
+# run green-component command and save
+green-component sky skyGreenComponent
+save resources/images/skylineOriginalGreenComponent.png skyGreenComponent
+
+green-component sky skyMask skyGreenComponentWithMask
+save resources/images/skylineOriginalGreenComponentWithMask.png skyGreenComponentWithMask
+
+# run blue-component command and save
+blue-component sky skyBlueComponent
+save resources/images/skylineOriginalBlueComponent.png skyBlueComponent
+
+blue-component sky skyMask skyBlueComponentWithMask
+save resources/images/skylineOriginalBlueComponentWithMask.png skyBlueComponentWithMask
+
+# run value-component command and save
+value-component sky skyValueComponent
+save resources/images/skylineOriginalValueComponent.png skyValueComponent
+
+value-component sky skyMask skyValueComponentWithMask
+save resources/images/skylineOriginalValueComponentWithMask.png skyValueComponentWithMask
+
+# run luma-component command and save
+luma-component sky skyLumaComponent
+save resources/images/skylineOriginalLumaComponent.png skyLumaComponent
+
+luma-component sky skyMask skyLumaComponentWithMask
+save resources/images/skylineOriginalLumaComponentWithMask.png skyLumaComponentWithMask
+
+# run intensity-component command and save
+intensity-component sky skyIntensityComponent
+save resources/images/skylineOriginalIntensityComponent.png skyIntensityComponent
+
+intensity-component sky skyMask skyIntensityComponentWithMask
+save resources/images/skylineOriginalIntensityComponentWithMask.png skyIntensityComponentWithMask
+
+# run rgb split commands and save
+rgb-split sky skyRed skyGreen skyBlue
+save resources/images/skylineOriginalRed.png skyRed
+save resources/images/skylineOriginalGreen.png skyGreen
+save resources/images/skylineOriginalBlue.png skyBlue
