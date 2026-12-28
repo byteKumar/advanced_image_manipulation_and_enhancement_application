@@ -22,7 +22,7 @@ Run everything from the project folder. The scripts use relative paths.
 mvn package
 ```
 
-Look for `BUILD SUCCESS` and `Tests run: 174, Failures: 0, Errors: 0`. Lines starting with `✖` or
+Look for `BUILD SUCCESS` and `Tests run: 182, Failures: 0, Errors: 0`. Lines starting with `✖` or
 stack traces above it come from tests that check error handling.
 
 **2. Run the demo script**
@@ -64,6 +64,14 @@ exit
 
 The fourth line fails on purpose with `Image not found: nomask`, and the program keeps running.
 
+**5. Open the web version (optional)**
+
+```sh
+java -jar target/Program.jar -web
+```
+
+Open http://localhost:8080 and click **Use the sample**. Press Ctrl+C to stop it.
+
 **If Maven is not available**, use the ready-built `resources/Program.jar` in the same commands, or
 compile by hand:
 
@@ -74,7 +82,8 @@ java -cp out Main
 
 ## Explain it in one minute
 
-> It is an image editor in Java with three ways to use it: a window, typed commands, and scripts.
+> It is an image editor in Java with four ways to use it: a web page, a window, typed
+> commands, and scripts.
 > It follows MVC. The controller turns text into a command object, the command calls the model, and
 > the model runs an image operation and stores the result under a new name. Each algorithm is its
 > own class, and mask and split view are wrappers that work with any of them.
@@ -90,7 +99,7 @@ ImageCommandParser -> FilterCommand -> MatrixImage.apply
 
 | Pattern | Where | Why it is there |
 |---|---|---|
-| MVC | `model`, `view`, `controller` | The window and the text mode share one model and one controller |
+| MVC | `model`, `view`, `controller` | The web page, the window and the text mode share the same model and commands |
 | Command | `controller/command` | Each command is an object found in a map, so there is no long if/else |
 | Template Method | `AbstractCommand.execute` | Argument checks and error messages are written once |
 | Strategy | `ImageOperation`, `PixelTransform`, `Kernel`, `ImageFormat` | Algorithms and file formats can be swapped |
@@ -151,5 +160,18 @@ unmasked pixels, so a small mask does more work than it needs to.
 split the image into strips processed in parallel. Operations never modify their source, so that is
 safe. In the window, long operations should also move to a `SwingWorker`.
 
-**How would you add undo?** Every operation already creates a new named image, so the window only
+**How does the web version fit in?** The browser is only a view. It sends the photo and a list of
+edits, such as `sepia;brighten:20`. `src/web` checks the list against the allowed names, gives each
+request its own model, and runs the same command objects. File commands such as `load` and `save`
+are not on that list, so a web request cannot reach them.
+
+**Why is the web server stateless?** Nothing needs cleaning up, no photo is kept, and a restart loses
+nothing. The cost is that the photo is sent with every edit, and all edits run again each time.
+
+**How did you make compression faster?** It sorted every value to find one threshold. Quickselect
+finds that one value without a full sort, and columns are now processed row by row, which reads
+memory in order. It is about 4 times faster on a 1200 pixel photo with identical output.
+
+**How would you add undo?** The web page keeps a list of edits, so undo sends a shorter list. In the
+window, every operation already creates a new named image, so the window only
 needs a stack of the previous names.

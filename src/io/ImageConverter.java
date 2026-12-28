@@ -21,10 +21,12 @@ public final class ImageConverter {
   public static BufferedImage toBufferedImage(Pixel[][] pixels) {
     BufferedImage image = new BufferedImage(pixels.length, pixels[0].length,
             BufferedImage.TYPE_INT_RGB);
-    for (int x = 0; x < pixels.length; x++) {
-      for (int y = 0; y < pixels[0].length; y++) {
-        image.setRGB(x, y, pixels[x][y].toRGB());
+    int[] row = new int[pixels.length];
+    for (int y = 0; y < pixels[0].length; y++) {
+      for (int x = 0; x < pixels.length; x++) {
+        row[x] = pixels[x][y].toRGB();
       }
+      image.setRGB(0, y, row.length, 1, row, 0, row.length);
     }
     return image;
   }
@@ -37,9 +39,11 @@ public final class ImageConverter {
    */
   public static int[][] toMatrix(BufferedImage image) {
     int[][] matrix = new int[image.getWidth()][image.getHeight()];
-    for (int x = 0; x < matrix.length; x++) {
-      for (int y = 0; y < matrix[0].length; y++) {
-        matrix[x][y] = image.getRGB(x, y);
+    int[] row = new int[matrix.length];
+    for (int y = 0; y < matrix[0].length; y++) {
+      image.getRGB(0, y, row.length, 1, row, 0, row.length);
+      for (int x = 0; x < matrix.length; x++) {
+        matrix[x][y] = row[x];
       }
     }
     return matrix;

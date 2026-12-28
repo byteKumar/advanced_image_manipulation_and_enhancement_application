@@ -4,6 +4,25 @@
 
 This project performs various image processing operations on images. The application supports both command-line and graphical user interface (GUI) modes for user interaction.
 
+## Web version
+
+PhotoBench is the same program with a web page in front of it. Run it on your computer:
+
+```bash
+mvn package
+java -jar target/Program.jar -web
+```
+
+Then open http://localhost:8080.
+
+- **Model:** the image classes in `src/model`, unchanged for the web.
+- **View:** the page in `web/` (HTML, CSS and JavaScript). It draws; it never edits pixels itself.
+- **Controller:** `src/web` checks each request, then runs the same command classes the text and GUI versions use.
+
+The page sends the photo and its list of edits to `POST /api/edit?steps=sepia;brighten:20`, and the server sends back the edited photo. Nothing is stored on the server, so undo is just a shorter list of edits. Photos can be up to 1200 pixels on each side.
+
+`Dockerfile` and `render.yaml` put the server on Render. `.github/workflows/pages.yml` puts the page on GitHub Pages.
+
 ## Completed Features
 
 ### Part I: Basic Image Operations

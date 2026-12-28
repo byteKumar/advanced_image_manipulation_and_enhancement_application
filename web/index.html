@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhotoBench: free photo editor, no account</title>
+<meta name="description" content="Upload a photo, apply filters, fix brightness and levels, resize it and download the result. Free, with no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PhotoBench: free photo editor, no account">
+<meta property="og:description" content="Filters, brightness, levels and resizing for your photos. No sign-up.">
+<meta property="og:url" content="https://photobench.bytekumar.com/">
+<meta property="og:image" content="https://photobench.bytekumar.com/intro.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://bytekumar-photobench.onrender.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f4efe5">
+<link rel="canonical" href="https://photobench.bytekumar.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono&display=swap">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body data-view="start">
+
+<header class="top">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">PhotoBench</a>
+  <p class="by">by <a href="https://bytekumar.com">Chaman Kumar</a></p>
+  <div class="top__actions editor-only">
+    <button type="button" class="btn btn--quiet" id="undo" disabled>Undo</button>
+    <button type="button" class="btn btn--quiet" id="redo" disabled>Redo</button>
+    <button type="button" class="btn btn--quiet" data-choose>New photo</button>
+    <label class="format"><span class="sr">File type</span>
+      <select id="format"><option value="jpeg">JPG</option><option value="png">PNG</option></select></label>
+    <button type="button" class="btn btn--main" id="download">Download</button>
+  </div>
+</header>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<main class="start" id="start">
+  <div class="start__text">
+    <h1>Edit a photo without signing up</h1>
+    <p class="lead">Add a filter, fix the light, resize it, then download. Everything is free.</p>
+    <div class="drop" id="drop">
+      <p>Drop a photo here</p>
+      <div class="drop__row">
+        <button type="button" class="btn btn--main" data-choose>Choose a photo</button>
+        <button type="button" class="btn" id="sample">Use the sample</button>
+      </div>
+    </div>
+    <p class="note">Your photo is sent to the server to be edited and is not stored there. Large photos are reduced to 1200 pixels on the longest side.</p>
+  </div>
+  <img class="start__photo" src="intro.jpg" width="600" height="617" alt="A New York skyline in four strips: the original, sepia, greyscale and stronger contrast">
+</main>
+
+<main class="editor" id="editor" hidden>
+  <h1 class="sr">Photo editor</h1>
+
+  <section class="stage" aria-label="Photo">
+    <div class="stage__fit" id="fit">
+      <div class="photo" id="photo">
+        <img id="after" alt="Your edited photo" draggable="false">
+        <img id="before" alt="" draggable="false" hidden>
+        <input type="range" id="divider" min="0" max="100" value="50" aria-label="Before and after divider" hidden>
+        <span class="tag tag--before" hidden>Before</span><span class="tag tag--after" hidden>After</span>
+        <div class="area" id="area" tabindex="0" role="group" aria-label="Selected area. Arrow keys move it, Shift with arrow keys resizes it." hidden><i></i></div>
+      </div>
+    </div>
+    <div class="stage__bar">
+      <button type="button" class="chip" id="compare" aria-pressed="false">Compare</button>
+      <span class="size" id="size"></span>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="Edits">
+    <div class="group">
+      <h2>Filters</h2>
+      <button type="button" class="switch" id="area-toggle" aria-pressed="false"><span></span>Only part of the photo</button>
+      <div class="looks">
+        <button type="button" data-step="sepia" data-filter><img alt="" class="t-sepia">Sepia</button>
+        <button type="button" data-step="greyscale" data-filter><img alt="" class="t-grey">Greyscale</button>
+        <button type="button" data-step="blur" data-filter><img alt="" class="t-blur">Blur</button>
+        <button type="button" data-step="sharpen" data-filter><img alt="" class="t-sharp">Sharpen</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>Light</h2>
+      <label class="slide"><span>Brightness</span><output>0</output><input type="range" data-slider="brighten" min="-150" max="150" value="0"></label>
+      <fieldset class="levels" id="levels">
+        <legend>Levels</legend>
+        <label class="slide"><span>Black point</span><output>0</output><input type="range" min="0" max="253" value="0"></label>
+        <label class="slide"><span>Mid point</span><output>128</output><input type="range" min="1" max="254" value="128"></label>
+        <label class="slide"><span>White point</span><output>255</output><input type="range" min="2" max="255" value="255"></label>
+      </fieldset>
+      <button type="button" class="btn btn--wide" data-step="color-correct">Fix colour cast</button>
+    </div>
+    <div class="group">
+      <h2>Single channel</h2>
+      <div class="channels">
+        <button type="button" data-step="red-component" data-filter>Red</button>
+        <button type="button" data-step="green-component" data-filter>Green</button>
+        <button type="button" data-step="blue-component" data-filter>Blue</button>
+        <button type="button" data-step="value-component" data-filter>Value</button>
+        <button type="button" data-step="luma-component" data-filter>Luma</button>
+        <button type="button" data-step="intensity-component" data-filter>Intensity</button>
+      </div>
+    </div>
+    <div class="group">
+      <h2>Shape and size</h2>
+      <div class="pair">
+        <button type="button" class="btn" data-step="horizontal-flip">Flip left to right</button>
+        <button type="button" class="btn" data-step="vertical-flip">Flip upside down</button>
+      </div>
+      <form class="resize" id="resize" novalidate>
+        <label>Width<input type="number" id="width" inputmode="numeric" min="1"></label>
+        <label>Height<input type="number" id="height" inputmode="numeric" min="1"></label>
+        <button type="submit" class="btn">Resize</button>
+      </form>
+      <label class="slide"><span>Compression</span><output>0%</output><input type="range" data-slider="compress" min="0" max="99" value="0"></label>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Histogram and history">
+    <h2>Histogram</h2>
+    <canvas id="histogram" width="512" height="240" role="img" aria-label="Red, green and blue histogram of the photo"></canvas>
+    <h2>Your edits</h2>
+    <p class="empty" id="no-steps">No edits yet. Each one you make is listed here, and you can remove any of them.</p>
+    <ol class="steps" id="steps"></ol>
+    <button type="button" class="link" id="reset" hidden>Remove all edits</button>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+</body>
+</html>

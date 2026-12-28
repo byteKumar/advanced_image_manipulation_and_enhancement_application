@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: bytekumar-photobench
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://photobench.bytekumar.com,https://bytekumar.com
