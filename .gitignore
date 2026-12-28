@@ -27,3 +27,21 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Maven ###
+target/
+
+### Images written by the tests and scripts ###
+resources/images/skylineOriginal*Histogram.png
+resources/images/skylineOriginal*Split*.png
+resources/images/skylineOriginalColorCorrect*.png
+resources/images/skylineOriginalLevelAdjust*.png
+resources/images/skylineOriginalCompress*.png
+resources/images/skylineOriginalBlur.png
+resources/images/skylineOriginalBrighten.png
+resources/images/skylineOriginalDarken.png
+resources/images/skylineOriginalHorizontalFlip.png
+resources/images/skylineOriginalVerticalFlip.png
+resources/images/skylineOriginalRGBMerge.png
+resources/images/skylineOriginalSave.png
+resources/images/skylineOriginalSharpen.png

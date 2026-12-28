@@ -1,38 +1,42 @@
+import javax.swing.SwingUtilities;
+
 import controller.ImageCommandParser;
 import model.MatrixImage;
 import view.ImageConsoleView;
 import view.ImageGUIView;
 
 /**
- * Main class to run the program.
+ * Entry point. Builds the model, view and controller, connects them and picks a mode.
  */
 public class Main {
+
   /**
-   * Main method to run the program.
+   * Starts the program.
    *
-   * @param args the command line arguments.
+   * @param args nothing for the GUI, "-text" for typed commands, or "-file path" for a script
    */
   public static void main(String[] args) {
-    ImageConsoleView view = new ImageConsoleView();
-    MatrixImage matrixImageObj = new MatrixImage();
-    ImageCommandParser parser;
+    ImageCommandParser controller = new ImageCommandParser(new MatrixImage(),
+            new ImageConsoleView());
 
-    if (args.length == 2 && args[0].equals("-file")) {
-      String scriptFile = args[1];
-      parser = new ImageCommandParser(matrixImageObj, view);
-      parser.runScript(scriptFile);
+    if (args.length == 0) {
+      controller.setGuiView(new ImageGUIView(controller));
+      SwingUtilities.invokeLater(controller::runGUIMode);
     } else if (args.length == 1 && args[0].equals("-text")) {
-      parser = new ImageCommandParser(matrixImageObj, view);
-      parser.runInteractiveMode();
-    } else if (args.length == 0) {
-      ImageGUIView guiView = new ImageGUIView();
-      parser = new ImageCommandParser(matrixImageObj, view, guiView);
-      parser.runGUIMode();
+      controller.runInteractiveMode();
+    } else if (args.length == 2 && args[0].equals("-file")) {
+      try {
+        controller.runScript(args[1]);
+      } catch (IllegalArgumentException e) {
+        System.err.println("✖ " + e.getMessage());
+        System.exit(1);
+      }
     } else {
-      System.out.println("Invalid command-line arguments. Usage:");
-      System.out.println("java -jar Program.jar -file path-of-script-file");
-      System.out.println("java -jar Program.jar -text");
-      System.out.println("java -jar Program.jar");
+      System.err.println("Invalid command-line arguments. Usage:");
+      System.err.println("java -jar Program.jar -file path-of-script-file");
+      System.err.println("java -jar Program.jar -text");
+      System.err.println("java -jar Program.jar");
+      System.exit(1);
     }
   }
 }

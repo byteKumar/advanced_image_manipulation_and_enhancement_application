@@ -263,4 +263,12 @@ public interface Image {
    * @param imageName the name of the image to remove
    */
   void removeImage(String imageName);
+
+  /**
+   * Checks whether an image with the given name is loaded.
+   *
+   * @param imageName the name to look for
+   * @return true if the image exists
+   */
+  boolean hasImage(String imageName);
 }

@@ -1,0 +1,29 @@
+# Short demo. Run from the project folder; results go to the output folder.
+load resources/images/skylineOriginal.png sky
+
+# Strategy: a per-pixel filter and a kernel filter
+sepia sky skySepia
+save output/1-sepia.png skySepia
+sharpen sky skySharp
+save output/2-sharpen.png skySharp
+
+# Decorator: the same filter, limited to the left half
+sepia sky skySplit split 50
+save output/3-sepia-split.png skySplit
+
+# Decorator: the same filter, limited to a masked area
+mask-image sky 300 200 corner
+greyscale sky corner skyMasked
+save output/4-greyscale-masked.png skyMasked
+
+# Both decorators together
+blur sky corner skyBoth split 25
+save output/5-blur-mask-split.png skyBoth
+
+# Larger algorithms
+compress 95 sky skyCompressed
+save output/6-compressed.png skyCompressed
+histogram sky skyHistogram
+save output/7-histogram.png skyHistogram
+downscale sky skySmall 300 150
+save output/8-downscaled.png skySmall

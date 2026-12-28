@@ -220,8 +220,8 @@
 ## Command Line Argument
 
 ### `-file <scriptFilePath>`
-- **Description**: Accepts a script file as a command-line option. If a valid file is provided, the program runs the script and exits. If the program is run without any command line options, it allows interactive entry of script commands.
-- **Example**: `java -jar ImageProcessor.jar -file scripts/commands.txt`
+- **Description**: Accepts a script file as a command-line option. If a valid file is provided, the program runs the script and exits. Use `-text` for typed commands, or no option for the GUI.
+- **Example**: `java -jar target/Program.jar -file resources/scriptFiles/demo.txt`
 - **Conditions**: The script file must exist and be readable.
 
 ## Using the Graphical User Interface (GUI)
@@ -237,15 +237,15 @@ The application supports a graphical user interface (GUI) for users who prefer a
 - **Description**: Saves the image with the specified name to the given file path.
 
 ### 3. See Red Component
-- **Action**: Click on the "See Red Component" button.
+- **Action**: Click on the "Preview Red Component" button.
 - **Description**: Creates a new image with only the red component of the specified image.
 
 ### 4. See Green Component
-- **Action**: Click on the "See Green Component" button.
+- **Action**: Click on the "Preview Green Component" button.
 - **Description**: Creates a new image with only the green component of the specified image.
 
 ### 5. See Blue Component
-- **Action**: Click on the "See Blue Component" button.
+- **Action**: Click on the "Preview Blue Component" button.
 - **Description**: Creates a new image with only the blue component of the specified image.
 
 ### 7. Greyscale
@@ -253,24 +253,16 @@ The application supports a graphical user interface (GUI) for users who prefer a
 - **Description**: Converts the specified image to greyscale.
 
 ### 8. Flip Horizontal
-- **Action**: Click on the "Flip Vertical" button.
+- **Action**: Click on the "Flip Horizontal" button.
 - **Description**: Flips the specified image horizontally.
 
 ### 9. Flip Vertical
 - **Action**: Click on the "Flip Vertical" button.
 - **Description**: Flips the specified image vertically.
 
-### 10. Adjust Brightenss
-- **Action**: Click on the "Adjust Brightenss" button and enter the amount.
+### 10. Adjust Brightness
+- **Action**: Click on the "Adjust Brightness" button and enter the amount.
 - **Description**: Adjusts the brightness of the specified image by the given amount.
-
-### 11. Split RGB
-- **Action**: Click on the "Split RGB" button.
-- **Description**: Splits the specified image into its RGB components.
-
-### 12. Combine RGB
-- **Action**: Click on the "Combine RGB" button.
-- **Description**: Combines the specified RGB component images into a single image.
 
 ### 13. Blur
 - **Action**: Click on the "Blur" button.
@@ -285,7 +277,7 @@ The application supports a graphical user interface (GUI) for users who prefer a
 - **Description**: Applies a sepia effect to the specified image.
 
 ### 16. Histogram
-- **Action**: Click on the "Histogram" button to save.
+- **Action**: The histogram is always shown on the right. Click on "Save Histogram" to save it.
 - **Description**: Generates a histogram for the specified image and save it.
 
 ### 17. Color Correct
@@ -301,14 +293,14 @@ The application supports a graphical user interface (GUI) for users who prefer a
 - **Description**: Compresses the specified image by the given percentage.
 
 ### 20. Downscale
-- **Action**: Click on the "Downscale" button and enter the new width and height.
+- **Action**: Click on the "Downscale Image" button and enter the new width and height.
 - **Description**: Downscales the specified image to the given width and height.
 
 ## Command Line Argument
 
 ### `-file <scriptFilePath>`
-- **Description**: Accepts a script file as a command-line option. If a valid file is provided, the program runs the script and exits. If the program is run without any command line options, it allows interactive entry of script commands.
-- **Example**: `java -jar ImageProcessor.jar -file scripts/commands.txt`
+- **Description**: Accepts a script file as a command-line option. If a valid file is provided, the program runs the script and exits. Use `-text` for typed commands, or no option for the GUI.
+- **Example**: `java -jar target/Program.jar -file resources/scriptFiles/demo.txt`
 - **Conditions**: The script file must exist and be readable.
 
 ## Launching the GUI
@@ -316,6 +308,7 @@ The application supports a graphical user interface (GUI) for users who prefer a
 To launch the GUI, simply run the application without any command-line arguments:
 
 ```sh
-java -jar Program.jar
-java -jar Program.jar -file path-of-script-file 
-java -jar Program.jar -text 
+java -jar target/Program.jar
+java -jar target/Program.jar -file path-of-script-file 
+java -jar target/Program.jar -text 
+```

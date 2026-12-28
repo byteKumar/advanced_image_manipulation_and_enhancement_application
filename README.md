@@ -46,7 +46,7 @@ This project performs various image processing operations on images. The applica
     - Added script commands with an optional parameter for the split line.
 
 6. **Script File Execution**
-    - Supported command-line option `run resources\scriptFiles\script.txt` for script execution.
+    - Supported command-line option `-file resources/scriptFiles/script.txt` for script execution.
     - Allowed interactive entry of script commands if no file is provided.
 
 7. **Retained Previous Operations**
@@ -66,163 +66,49 @@ This project performs various image processing operations on images. The applica
     - Added a script command `downscale image-name new-image-name new-width new-height`.
     - Downscales the specified image to the given width and height.
 
-# Classes and Interfaces
+# Design
 
+See [INTERVIEW.md](INTERVIEW.md) for a walkthrough of the design and how to demo it.
 
-### `ImageCommandParser`
+```mermaid
+flowchart LR
+  Main --> Parser[ImageCommandParser]
+  GUI[ImageGUIView] -->|ImageController| Parser
+  Parser --> Command
+  Command --> Facade[MatrixImage]
+  Command --> Format[ImageFormat]
+  Facade --> Mask[MaskedOperation]
+  Facade --> Split[SplitViewOperation]
+  Facade --> Op[ImageOperation]
+  Mask --> Op
+  Split --> Op
+```
 
-- **Purpose**: Parses user commands and manages the interaction between the model and the view. It interprets user inputs for various image operations and executes the corresponding methods in the `MatrixImage` class.
-- **Key Methods**:
-   - `handleRgbCombine(String[] parts)`: Combines RGB components from different images into a new image.
-   - `handleBlur(String[] parts)`: Applies a blur effect to an image.
-   - `handleSharpen(String[] parts)`: Applies a sharpen effect to an image.
-   - `handleSepia(String[] parts)`: Applies a sepia effect to an image.
-   - `handleRun(String[] parts)`: Executes a script file containing multiple commands.
-   - `handleExit()`: Exits the application.
-   - `handleLoad(String[] parts)`: Loads an image from a file path.
-   - `handleSave(String[] parts)`: Saves an image to a file path.
-   - `handleRedComponent(String[] parts)`: Applies the red component to an image.
-   - `handleGreenComponent(String[] parts)`: Applies the green component to an image.
-   - `handleBlueComponent(String[] parts)`: Applies the blue component to an image.
-   - `handleValueComponent(String[] parts)`: Applies the value component to an image.
-   - `handleLumaComponent(String[] parts)`: Applies the luma component to an image.
-   - `handleIntensityComponent(String[] parts)`: Applies the intensity component to an image.
-   - `handleHorizontalFlip(String[] parts)`: Flips an image horizontally.
-   - `handleVerticalFlip(String[] parts)`: Flips an image vertically.
-   - `handleAdjustBrightness(String[] parts)`: Adjusts the brightness of an image.
-   - `handleSplitRGB(String[] parts)`: Splits an image into its RGB components.
-   - `handleCombineRGB(String[] parts)`: Combines RGB components into a single image.
-   - `handleGenerateHistogram(String[] parts)`: Generates a histogram for an image.
-   - `handleColorCorrect(String[] parts)`: Applies color correction to an image.
-   - `handleLevelsAdjust(String[] parts)`: Adjusts the levels of an image.
-   - `handleCompress(String[] parts)`: Compresses an image.
-   - `handleDownscale(String[] parts)`: Downscales an image.
-   - `handleCreateMaskImage(String[] parts)`: Creates a mask image.
+| Package | Contents |
+|---|---|
+| `controller` | `ImageCommandParser` splits text into tokens, finds the command and shows the result |
+| `controller.command` | One class per kind of command; `AbstractCommand` holds the shared steps |
+| `model` | `MatrixImage` stores named images and applies operations; `ImagePixel` is immutable |
+| `model.operation` | The algorithms (`KernelOperation`, `HaarCompression`, `LevelsTransform` and others) and the two wrappers for mask and split view |
+| `io` | Reading and writing files; `PpmFormat` for PPM, `StandardFormat` for PNG, JPG and others |
+| `view` | `ImageConsoleView` for text and `ImageGUIView` for the window |
 
-
-### `MatrixImageCommand`
-
-- **Purpose**: Executes image processing commands using the `MatrixImage` class.
-- **Key Methods**:
-   - `load(MatrixImage matrixImageObj, String imageFilePath, String imageName)`: Loads an image from a file path.
-   - `save(MatrixImage matrixImageObj, String imageFilePath, String imageName)`: Saves an image to a file path.
-   - `redComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the red component to an image.
-   - `greenComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the green component to an image.
-   - `blueComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the blue component to an image.
-   - `valueComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the value component to an image.
-   - `lumaComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the luma component to an image.
-   - `intensityComponent(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies the intensity component to an image.
-   - `horizontalFlip(MatrixImage matrixImageObj, String imageName, String newImageName)`: Flips an image horizontally.
-   - `verticalFlip(MatrixImage matrixImageObj, String imageName, String newImageName)`: Flips an image vertically.
-   - `adjustBrightness(MatrixImage matrixImageObj, String imageName, String newImageName, int amount)`: Adjusts the brightness of an image.
-   - `splitRGB(MatrixImage matrixImageObj, String imageName, String newRedImageName, String newGreenImageName, String newBlueImageName)`: Splits an image into its RGB components.
-   - `combineRGB(MatrixImage matrixImageObj, String redImageName, String greenImageName, String blueImageName, String newImageName)`: Combines RGB components into a single image.
-   - `blur(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies a blur effect to an image.
-   - `sharpen(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies a sharpen effect to an image.
-   - `sepia(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies a sepia effect to an image.
-   - `generateHistogram(MatrixImage matrixImageObj, String imageName, String newImageName)`: Generates a histogram for the specified image.
-   - `colorCorrect(MatrixImage matrixImageObj, String imageName, String newImageName)`: Applies color correction to the specified image.
-   - `levelsAdjust(MatrixImage matrixImageObj, int blackPoint, int midPoint, int whitePoint, String imageName, String newImageName)`: Adjusts the levels of the specified image.
-   - `compress(MatrixImage matrixImageObj, int percentage, String imageName, String newImageName)`: Compresses the specified image by the given percentage.
-   - `downscale(MatrixImage matrixImageObj, String imageName, String newImageName, int newWidth, int newHeight)`: Downscales the specified image to the given width and height.
-   - `createMaskImage(MatrixImage matrixImageObj, String imageName, int width, int height, String maskImageName)`: Creates a mask image with the specified width and height.
-
-### `MatrixImage`
-
-- **Purpose**: Represents an image as a matrix. This class allows loading images, saving images, applying image operations (like flipping and adjusting brightness), and applying filters (like blur and sharpen). Images are stored in a map with their names as keys.
-- **Key Methods**:
-   - `loadImage(int[][] imageMatrix, String imageName)`: Loads an image from a matrix of pixel values.
-   - `saveImage(String imageName)`: Saves the current state of the image.
-   - `applyRedComponent(String sourceImageName, String targetImageName)`: Applies the red component to an image.
-   - `flipHorizontal(String sourceImageName, String targetImageName)`: Flips an image horizontally.
-   - `flipVertical(String sourceImageName, String targetImageName)`: Flips an image vertically.
-   - `adjustBrightness(String sourceImageName, String targetImageName, int value)`: Adjusts the brightness of an image.
-   - `splitRGB(String sourceImageName, String redImageName, String greenImageName, String blueImageName)`: Splits an image into its RGB components.
-   - `combineRGB(String redImageName, String greenImageName, String blueImageName, String targetImageName)`: Combines RGB components into a single image.
-   - `blur(String sourceImageName, String targetImageName)`: Applies a blur effect to an image.
-   - `sharpen(String sourceImageName, String targetImageName)`: Applies a sharpen effect to an image.
-   - `sepia(String sourceImageName, String targetImageName)`: Applies a sepia effect to an image.
-   - `generateHistogram(String sourceImageName, String targetImageName)`: Generates a histogram for the specified image.
-   - `colorCorrect(String sourceImageName, String targetImageName)`: Applies color correction to the specified image.
-   - `levelsAdjust(int blackPoint, int midPoint, int whitePoint, String sourceImageName, String targetImageName)`: Adjusts the levels of the specified image.
-   - `compress(int percentage, String sourceImageName, String targetImageName)`: Compresses the specified image by the given percentage.
-   - `downscale(String sourceImageName, String targetImageName, int newWidth, int newHeight)`: Downscales the specified image to the given width and height.
-   - `createMaskImage(String sourceImageName, int width, int height, String maskImageName)`: Creates a mask image with the specified width and height.
-
-
-### `ImagePixel`
-
-- **Purpose**: Represents a single pixel in an image, with red, green, and blue components.
-- **Key Methods**:
-   - `getRed()`: Returns the red component of the pixel.
-   - `getGreen()`: Returns the green component of the pixel.
-   - `getBlue()`: Returns the blue component of the pixel.
-   - `setRed(int red)`: Sets the red component of the pixel.
-   - `setGreen(int green)`: Sets the green component of the pixel.
-   - `setBlue(int blue)`: Sets the blue component of the pixel.
-   - `toString()`: Returns a string representation of the pixel.
-   - `adjustBrightness(int increment)`: Adjusts the brightness of the pixel.
-   - `applyComponent(String component)`: Applies a specific color component to the pixel.
-   - `applySepia()`: Applies a sepia filter to the pixel.
-   - `toRGB()`: Converts the pixel to an RGB integer value.
-   - `adjustColor(int redOffset, int greenOffset, int blueOffset)`: Adjusts the color of the pixel based on the given offsets.
-   - `getChannelValue(int channel)`: Gets the value of the specified channel.
-   - `setChannelValue(int channel, int value)`: Sets the value of the specified channel.
-   - `applyKernel(ImagePixel[][] pixels, int x, int y, double[][] kernel)`: Applies a kernel to the image.
-   - 
-### `ImageConsoleView`
-
-- **Purpose**: Implements the `ConsoleView` interface to provide a simple console-based interface for interacting with the user. It displays messages and retrieves user input through the console.
-- **Key Methods**:
-   - `displayMessage(String message)`: Displays a message to the user.
-   - `getUserInput()`: Reads user input from the console.
-   - `displayImage(BufferedImage image)`: Displays the given image.
-   - `displayHistogram(BufferedImage histogram)`: Displays the histogram image.
-   - `showSplitView(BufferedImage original, BufferedImage transformed, int splitPercentage)`: Displays a split view of the original and transformed images.
-
-## Design Changes and Justifications
-
-1. **Haar Wavelet Transform and Inverse**
-    - Added methods `haarTransform` and `inverseHaarTransform` to the `MatrixImage` class to support image compression.
-    - **Justification**: These methods are essential for implementing the compression feature and fit well within the `MatrixImage` class, which handles image data manipulation.
-
-2. **Histogram Generation**
-    - Added a method `generateHistogram` to the `MatrixImage` class to create histograms for images.
-    - **Justification**: Histogram generation is a data analysis operation on images, making `MatrixImage` the appropriate class for this functionality.
-
-3. **Color Correction**
-    - Added a method `colorCorrect` to the `MatrixImage` class to adjust image colors based on histogram peaks.
-    - **Justification**: Color correction is a direct manipulation of image data, aligning with the responsibilities of the `MatrixImage` class.
-
-4. **Levels Adjustment**
-    - Added a method `levelsAdjust` to the `MatrixImage` class to adjust image levels using a quadratic curve.
-    - **Justification**: Levels adjustment modifies pixel values, which is a core function of the `MatrixImage` class.
-
-5. **Split View for Operations**
-    - Added a method `applySplitView` to the `MatrixImage` class to support split view for specified operations.
-    - **Justification**: Split view operations involve partial image transformations, which are best handled within the `MatrixImage` class.
-
-6. **Script File Execution**
-    - Modified the `Main` class to support command-line option for script file execution and interactive mode.
-    - **Justification**: The `Main` class is responsible for initializing and running the application, making it the appropriate place to handle script file execution.
-
-7. **Graphical User Interface (GUI)**
-    - Added a new `ImageProcessorGUI` class to handle the graphical user interface.
-    - **Justification**: A separate class for the GUI ensures a clear separation of concerns, keeping the user interface logic distinct from the core image processing logic.
-
-8. **Mask Image**
-    - Added a method `createMaskImage` to the `MatrixImage` class to create mask images.
-    - **Justification**: Mask image creation is a specific image manipulation task, making `MatrixImage` the appropriate class for this functionality.
-
-9. **Downscale**
-    - Added a method `downscaleImage` to the `MatrixImage` class to downscale images.
-    - **Justification**: Downscaling is a direct manipulation of image data, aligning with the responsibilities of the `MatrixImage` class.
+Images are arrays indexed as `[x][y]`. Operations return a new image and never change their source.
 
 ## Usage
 
 ### Compile and Run
 
-Compile the project and run the `Main` class. You can provide a script file as a command-line argument to execute a sequence of commands automatically, or you can enter commands interactively in the console.
+Needs Java 11 or newer, and Maven to build. Run these from the project folder:
+
+```sh
+mvn package
+java -jar target/Program.jar                                              # window
+java -jar target/Program.jar -text                                        # typed commands
+java -jar target/Program.jar -file resources/scriptFiles/demo.txt         # script; writes to output/
+```
+
+A ready-built copy is in `resources/Program.jar`. Put quotes around file paths that contain spaces.
 
 ### Commands
 
@@ -382,12 +268,9 @@ Adjusts the levels of one side of the image while leaving the other side untouch
 
 The application also supports a graphical user interface (GUI) for users who prefer a visual interaction with the image processing features. The GUI provides an intuitive way to load, edit, and save images using the supported commands.
 
-To launch the GUI, simply run the application without any command-line arguments:
+To launch the GUI, run the application without any command-line arguments.
 
 
-
-### `Class Diagram`
-<img src="classDiagram.png" alt="Class Diagram" width="600" height="1200">
 
 ## Image Citation
 
@@ -399,23 +282,3 @@ The image used in this project is sourced from Unsplash. Here are the details fo
 - **Usage License**: This image is available under the Unsplash License, which allows for free use, including commercial use, without needing permission or giving credit to the artist (though credit is appreciated).
 
 You can access the image and view the terms of use at the following link: [View Image on Unsplash](https://unsplash.com/photos/a-view-of-a-city-from-a-boat-on-the-water-Cr0JB6dsWKY?utm_content=creditShareLink&utm_medium=referral&utm_source=unsplash).
-
-## Running the Program
-
-Type this script when the program runs:
-```run resources/scriptFiles/script3.txt```
-
-
-## Graphical User Interface (GUI)
-
-The application also supports a graphical user interface (GUI) for users who prefer a visual interaction with the image processing features. The GUI provides an intuitive way to load, edit, and save images using the supported commands.
-
-To launch the GUI, simply run the application without any command-line arguments:
-
-```sh
-java -jar Program.jar
-java -jar Program.jar -file path-of-script-file 
-java -jar Program.jar -text 
-
-
-

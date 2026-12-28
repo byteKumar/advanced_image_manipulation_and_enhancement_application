@@ -23,7 +23,7 @@ public interface ConsoleView {
   /**
    * Gets user input from the console.
    *
-   * @return the user input.
+   * @return the user input, or null when there is no more input.
    */
   String getUserInput();
 
